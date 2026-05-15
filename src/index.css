@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  *,
+  *::before,
+  *::after {
+    font-family: 'Space Grotesk', sans-serif;
+    box-sizing: border-box;
+  }
+  body {
+    background-color: #fffdf5;
+    overflow-x: hidden;
+    font-weight: 700;
+  }
+  *:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .text-stroke-black {
+    -webkit-text-stroke: 3px #000000;
+    color: transparent;
+  }
+  .text-stroke-yellow {
+    -webkit-text-stroke: 3px #ffd93d;
+    color: transparent;
+  }
+  .text-stroke-white {
+    -webkit-text-stroke: 3px #ffffff;
+    color: transparent;
+  }
+
+  .bg-halftone {
+    background-image: radial-gradient(#000 1.5px, transparent 1.5px);
+    background-size: 20px 20px;
+  }
+  .bg-halftone-white {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.5px, transparent 1.5px);
+    background-size: 20px 20px;
+  }
+  .bg-grid {
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.07) 1px, transparent 1px);
+  }
+  .bg-grid-white {
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  }
+
+  .btn-push {
+    transition: transform 100ms ease-linear, box-shadow 100ms ease-linear;
+    cursor: pointer;
+  }
+  .btn-push:hover {
+    transform: translate(2px, 2px);
+  }
+  .btn-push:active {
+    transform: translate(4px, 4px) !important;
+    box-shadow: none !important;
+  }
+
+  .card-lift {
+    transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+  }
+  .card-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 14px 14px 0 0 #000;
+  }
+}
+
+.marquee-wrapper {
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.spin-slow {
+  animation: spin-slow 12s linear infinite;
+  display: inline-block;
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.badge-bounce {
+  animation: badge-bounce 3s ease-in-out infinite;
+}
+@keyframes badge-bounce {
+  0%, 100% { transform: rotate(-1deg) translateY(0); }
+  50% { transform: rotate(-1deg) translateY(-5px); }
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #fffdf5; }
+::-webkit-scrollbar-thumb { background: #000; border: 2px solid #fffdf5; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .spin-slow, .marquee-track, .card-lift, .btn-push, .badge-bounce {
+    animation: none !important;
+    transition: none !important;
+  }
+}
